@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.5rem;
+  --background: oklch(0.985 0.003 247.858);
+  --foreground: oklch(0.175 0.018 258.338);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.175 0.018 258.338);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.175 0.018 258.338);
+  --primary: oklch(0.45 0.11 215);
+  --primary-foreground: oklch(0.99 0.002 247.858);
+  --secondary: oklch(0.955 0.008 247.858);
+  --secondary-foreground: oklch(0.24 0.02 258.338);
+  --muted: oklch(0.955 0.006 247.858);
+  --muted-foreground: oklch(0.49 0.018 256.8);
+  --accent: oklch(0.945 0.015 215);
+  --accent-foreground: oklch(0.26 0.06 215);
+  --destructive: oklch(0.55 0.2 25);
+  --destructive-foreground: oklch(0.99 0.002 247.858);
+  --border: oklch(0.905 0.008 252);
+  --input: oklch(0.89 0.01 252);
+  --ring: oklch(0.48 0.11 215);
+  --sidebar: oklch(0.975 0.005 247.858);
+  --sidebar-foreground: oklch(0.22 0.018 258.338);
+  --sidebar-border: oklch(0.91 0.008 252);
+  --sidebar-accent: oklch(0.935 0.018 215);
+  --sidebar-accent-foreground: oklch(0.24 0.07 215);
+}
+
+.dark {
+  --background: oklch(0.145 0.012 256);
+  --foreground: oklch(0.945 0.008 248);
+  --card: oklch(0.18 0.014 256);
+  --card-foreground: oklch(0.945 0.008 248);
+  --popover: oklch(0.18 0.014 256);
+  --popover-foreground: oklch(0.945 0.008 248);
+  --primary: oklch(0.68 0.12 205);
+  --primary-foreground: oklch(0.14 0.02 256);
+  --secondary: oklch(0.23 0.015 256);
+  --secondary-foreground: oklch(0.92 0.008 248);
+  --muted: oklch(0.225 0.014 256);
+  --muted-foreground: oklch(0.68 0.016 252);
+  --accent: oklch(0.25 0.025 215);
+  --accent-foreground: oklch(0.88 0.05 205);
+  --destructive: oklch(0.62 0.2 25);
+  --destructive-foreground: oklch(0.98 0.002 248);
+  --border: oklch(0.27 0.016 256);
+  --input: oklch(0.28 0.018 256);
+  --ring: oklch(0.68 0.12 205);
+  --sidebar: oklch(0.16 0.013 256);
+  --sidebar-foreground: oklch(0.92 0.008 248);
+  --sidebar-border: oklch(0.255 0.015 256);
+  --sidebar-accent: oklch(0.24 0.028 215);
+  --sidebar-accent-foreground: oklch(0.88 0.05 205);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  code, pre, kbd {
+    @apply font-mono;
+  }
+}
+
+/* Safe area support for iOS/iPadOS bottom bars */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(0.75 0.01 252 / 0.45);
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: oklch(0.4 0.015 256 / 0.55);
+}
