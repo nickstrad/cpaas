@@ -5,6 +5,7 @@ import {
   Box,
   Cpu,
   FlaskConical,
+  GitBranch,
   GitCommitHorizontal,
   Globe,
   KeyRound,
@@ -42,18 +43,19 @@ interface NavItem {
 
 export const NAV_ITEMS: NavItem[] = [
   { id: 'overview', label: 'Situational Overview', shortLabel: 'Overview', icon: LayoutDashboard, group: 'Command' },
+  { id: 'flows', label: 'User Flows & Diagrams', shortLabel: 'Flows', icon: GitBranch, group: 'Command' },
   { id: 'planes', label: 'Control Planes', shortLabel: 'Planes', icon: Layers, group: 'Command' },
   { id: 'tenants', label: 'Tenants & Quotas', shortLabel: 'Tenants', icon: Users, group: 'Multi-Tenant Control' },
   { id: 'resources', label: 'Resources & Schemas', shortLabel: 'Resources', icon: Box, group: 'Multi-Tenant Control' },
   { id: 'operations', label: 'Operations & Chain', shortLabel: 'Ops', icon: GitCommitHorizontal, group: 'Runtime & Telemetry' },
-  { id: 'controllers', label: 'Controllers & Fencing', shortLabel: 'Controllers', icon: Cpu, group: 'Runtime & Telemetry' },
+  { id: 'controllers', label: 'External Controllers', shortLabel: 'Controllers', icon: Cpu, group: 'Runtime & Telemetry' },
   { id: 'observability', label: 'Observability & Scaling', shortLabel: 'Observe', icon: Activity, group: 'Runtime & Telemetry' },
   { id: 'identity', label: 'Identity & Revocation', shortLabel: 'Identity', icon: KeyRound, group: 'Verify & Blueprint' },
   { id: 'lab', label: 'Chaos & Failure Lab', shortLabel: 'Lab', icon: FlaskConical, group: 'Verify & Blueprint' },
   { id: 'guide', label: 'UX & Arch Blueprint', shortLabel: 'Guide', icon: BookMarked, group: 'Verify & Blueprint' },
 ]
 
-const MOBILE_PRIMARY_TABS: NavPageId[] = ['overview', 'resources', 'operations', 'observability']
+const MOBILE_PRIMARY_TABS: NavPageId[] = ['overview', 'flows', 'resources', 'operations']
 
 interface AppShellProps {
   activePage: NavPageId
@@ -344,12 +346,16 @@ export function AppShell({
               </span>
             </div>
             <Separator orientation="vertical" className="h-3.5" />
-            <div className="flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-emerald-500" />
-              <span className="text-muted-foreground">
-                App Workloads: <strong className="text-foreground font-medium">Isolated & Running</strong>
+            <button
+              type="button"
+              onClick={() => handleNavClick('flows')}
+              className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+            >
+              <GitBranch className="h-3.5 w-3.5 text-primary" />
+              <span>
+                Scope: <strong className="text-foreground font-medium">CPaaS Only · Flows</strong>
               </span>
-            </div>
+            </button>
           </div>
         </div>
 

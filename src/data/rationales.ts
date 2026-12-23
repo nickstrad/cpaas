@@ -55,6 +55,48 @@ export const PAGE_RATIONALES: Record<NavPageId, PageRationale> = {
     ],
   },
 
+  flows: {
+    pageId: 'flows',
+    title: 'User Flows, Boundary Diagram & Screen Map',
+    subtitle: 'Visual guide showing strictly what Plane Atlas owns (Control Plane only) and how each user persona navigates these screens.',
+    whyThisView:
+      'Control-plane platforms have many moving parts—registry, tenants, schemas, commit chains, external controllers, and telemetry. Without a visual mental model, it is easy to lose track of why a screen exists or confuse external customer controllers with Plane Atlas running customer workloads. This view anchors the entire prototype with an explicit CPaaS boundary diagram and clickable role-based journey diagrams.',
+    platformValue: [
+      'Draws an unmistakable architectural line: Plane Atlas is strictly a Control Plane as a Service—it never hosts or executes customer workloads.',
+      'Validates end-to-end user journeys across screens before writing backend APIs so no orphaned or redundant views sneak into the product.',
+      'Separates the four distinct consumers of the platform (SaaS Founder, End-Tenant API Caller, On-Call SRE, and Go Core Implementer) so API and UI boundaries stay crisp.',
+    ],
+    userValue: [
+      'Eliminates "where do I click next?" friction by showing the exact sequence of screens for onboarding, day-to-day ops, incident triage, and backend verification.',
+      'Every diagram node is clickable, turning the documentation into a live launchpad into the prototype.',
+      'Makes the prototype easy to walk through with teammates or design partners on a phone, iPad, or MacBook.',
+    ],
+    goldingPatterns: [
+      'Strict Control Plane vs. Application Plane responsibility boundary (Tod Golding Ch. 3)',
+      'Role-based SaaS Control Plane journeys (Provider Admin vs. Tenant User vs. SRE)',
+      'Multi-product onboarding workflow',
+    ],
+    goInterfaces: [
+      'Control Plane API (Hosted/Embedded): Submit / Get / Operation',
+      'External Controller Handshake (Customer-Hosted): PullIntent / SubmitObservation',
+      'Zero Data-Plane Coupling: Workloads never proxy through Plane Atlas',
+    ],
+    formAndUxDecisions: [
+      {
+        element: 'Explicit CPaaS Boundary Diagram at Top',
+        why: 'Answers immediately why external controllers appear in the console: Plane Atlas tracks their scoped pull/observe handshake, never runs their workloads.',
+      },
+      {
+        element: 'Persona Switcher Tabs with Clickable Step Nodes',
+        why: 'Lets each stakeholder trace only the screens relevant to their job and jump straight into any live screen from the diagram.',
+      },
+      {
+        element: 'Lifecycle Screen Map (Setup → Operate → Debug & Verify)',
+        why: 'Groups all screens by operational cadence so first-time users know where to start.',
+      },
+    ],
+  },
+
   planes: {
     pageId: 'planes',
     title: 'Control Planes & Hosted Registry',
@@ -225,8 +267,8 @@ export const PAGE_RATIONALES: Record<NavPageId, PageRationale> = {
 
   controllers: {
     pageId: 'controllers',
-    title: 'Application Plane Controllers & Fencing',
-    subtitle: 'Customer-hosted controllers pulling committed intent with narrowly scoped credentials and fencing epochs.',
+    title: 'External Controller Handshake & Fencing',
+    subtitle: 'Customer-hosted controllers (outside Plane Atlas) pulling committed intent with narrowly scoped credentials and fencing epochs.',
     whyThisView:
       'Plane Atlas explicitly avoids running arbitrary customer Go plugins inside shared hosted workers. Instead, customers run lightweight controllers near their infrastructure (a Raspberry Pi cluster, KVM hosts, or storage edge nodes) using narrowly scoped credentials. This view manages those external controllers, their credential secret references, hardware compatibility checks, and fencing epochs before replacing unreachable workloads.',
     platformValue: [

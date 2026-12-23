@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { AppShell, NAV_ITEMS } from '@/components/AppShell'
 import { ChaosLabPage } from '@/pages/ChaosLabPage'
 import { ControllersPage } from '@/pages/ControllersPage'
+import { FlowsPage } from '@/pages/FlowsPage'
 import { GuidePage } from '@/pages/GuidePage'
 import { IdentityPage } from '@/pages/IdentityPage'
 import { ObservabilityPage } from '@/pages/ObservabilityPage'
@@ -56,6 +57,7 @@ function AtlasRouter() {
       {activePage === 'overview' && (
         <OverviewPage onNavigate={navigate} onToast={setToastMessage} />
       )}
+      {activePage === 'flows' && <FlowsPage onNavigate={navigate} />}
       {activePage === 'planes' && <PlanesPage onToast={setToastMessage} />}
       {activePage === 'tenants' && <TenantsPage onToast={setToastMessage} />}
       {activePage === 'resources' && <ResourcesPage onToast={setToastMessage} />}

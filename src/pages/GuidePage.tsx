@@ -17,6 +17,7 @@ import type { NavPageId } from '@/types/atlas'
 
 const ORDERED_PAGES: NavPageId[] = [
   'overview',
+  'flows',
   'planes',
   'tenants',
   'resources',

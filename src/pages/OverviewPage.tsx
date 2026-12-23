@@ -78,18 +78,21 @@ export function OverviewPage({ onNavigate, onToast }: OverviewPageProps) {
       <PageHeader
         pageId="overview"
         title="Situational Overview"
-        description="Multi-SaaS fleet posture separating Control Plane management health from Application Plane workload continuity."
+        description="Multi-SaaS control plane posture across your hosted planes—tracking admission, commit latency, quotas, and external controller handshakes."
         actions={
           <>
+            <Button variant="outline" size="sm" onClick={() => onNavigate('flows')}>
+              User Flows &amp; Diagrams
+            </Button>
             <Button variant="outline" size="sm" onClick={() => onNavigate('lab')}>
-              Open Failure Lab
+              Failure Lab
             </Button>
             <CreateSaaSDialog onCreated={onToast} />
           </>
         }
       />
 
-      {/* Control Plane vs Application Plane Split Banner */}
+      {/* Control Plane Only Scope & Boundary Banner */}
       <div className="grid gap-3 md:grid-cols-2">
         <Card className={backpressuredPlanes.length > 0 ? 'border-amber-300 dark:border-amber-800' : ''}>
           <CardContent className="p-4 flex items-start gap-3">
@@ -109,7 +112,7 @@ export function OverviewPage({ onNavigate, onToast }: OverviewPageProps) {
             <div className="min-w-0 flex-1 space-y-1">
               <div className="flex items-center justify-between gap-2 flex-wrap">
                 <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  Control Plane (Plane Atlas)
+                  Plane Atlas Scope (Control Plane Only)
                 </span>
                 <Badge variant={backpressuredPlanes.length > 0 ? 'warning' : 'success'}>
                   {backpressuredPlanes.length > 0
@@ -120,27 +123,34 @@ export function OverviewPage({ onNavigate, onToast }: OverviewPageProps) {
               <p className="text-xs text-muted-foreground leading-relaxed">
                 {backpressuredPlanes.length > 0
                   ? `Admission halted on ${backpressuredPlanes.map((p) => p.name).join(', ')} to protect bounded Redpanda retention while S3 storage recovers.`
-                  : 'Redpanda command log, S3 conditional HEAD writers, and disposable manifest caches are operating within SLO.'}
+                  : 'Owns tenant quotas, Redpanda command log, S3 conditional HEAD commits, disposable read cache, and scoped auth/telemetry.'}
               </p>
             </div>
           </CardContent>
         </Card>
 
-        <Card>
+        <Card className="border-dashed">
           <CardContent className="p-4 flex items-start gap-3">
-            <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-sky-100 text-sky-700 dark:bg-sky-950 dark:text-sky-300">
+            <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
               <Server className="h-4.5 w-4.5" />
             </div>
             <div className="min-w-0 flex-1 space-y-1">
               <div className="flex items-center justify-between gap-2 flex-wrap">
                 <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  Application Plane (Customer Workloads)
+                  Outside Plane Atlas (Customer-Owned Workloads)
                 </span>
-                <Badge variant="success">Isolated · Uninterrupted</Badge>
+                <Button
+                  variant="link"
+                  size="sm"
+                  className="h-auto p-0 text-xs"
+                  onClick={() => onNavigate('flows')}
+                >
+                  See Boundary &amp; Flows <ArrowRight className="h-3 w-3 ml-1" />
+                </Button>
               </div>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Active Firecracker guest builds and direct object storage PUT/GET traffic run directly
-                against customer infrastructure. Existing permissions remain valid during management outages.
+                Plane Atlas does <strong>not</strong> run Firecracker VMs or proxy storage data.
+                Your external controllers pull intent and report observations so workloads keep running even during a control-plane outage.
               </p>
             </div>
           </CardContent>

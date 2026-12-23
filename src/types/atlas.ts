@@ -1,5 +1,6 @@
 export type NavPageId =
   | 'overview'
+  | 'flows'
   | 'planes'
   | 'tenants'
   | 'resources'

@@ -83,8 +83,8 @@ export function ControllersPage({ onToast }: { onToast: (msg: string) => void })
     <div className="space-y-5">
       <PageHeader
         pageId="controllers"
-        title="Application Plane Controllers & Fencing"
-        description="Customer-hosted controllers run near workloads with narrowly scoped secret references—pulling committed intent and posting observations."
+        title="External Controller Handshake & Fencing"
+        description="Plane Atlas does not host these controllers—they run in your infrastructure and authenticate with narrowly scoped secret refs to pull committed intent and post Observe() receipts."
         actions={
           <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
@@ -210,13 +210,13 @@ export function ControllersPage({ onToast }: { onToast: (msg: string) => void })
           const lagRevs = Math.max(0, (plane?.headRevision ?? ctrl.pullRevision) - ctrl.pullRevision)
 
           return (
-            <Card key={ctrl.id}>
+            <Card key={ctrl.id} className="min-w-0 overflow-hidden">
               <CardHeader className="pb-3">
-                <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0">
+                <div className="flex items-start justify-between gap-2 flex-wrap">
+                  <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2 flex-wrap">
                       <Cpu className="h-4 w-4 text-primary shrink-0" />
-                      <CardTitle className="font-mono text-sm">{ctrl.name}</CardTitle>
+                      <CardTitle className="font-mono text-sm break-all">{ctrl.name}</CardTitle>
                       <Badge
                         variant={
                           ctrl.status === 'healthy'
@@ -239,41 +239,41 @@ export function ControllersPage({ onToast }: { onToast: (msg: string) => void })
 
               <CardContent className="space-y-3.5 text-xs">
                 <div className="grid grid-cols-3 gap-2">
-                  <div className="rounded-md bg-muted/50 p-2">
+                  <div className="rounded-md bg-muted/50 p-2 min-w-0">
                     <div className="text-[10px] text-muted-foreground">Pull Cursor</div>
-                    <div className="font-mono font-semibold mt-0.5">
+                    <div className="font-mono font-semibold mt-0.5 truncate">
                       r{ctrl.pullRevision}{' '}
                       <span className="text-[10px] font-normal text-muted-foreground">
                         ({lagRevs === 0 ? 'HEAD' : `-${lagRevs}`})
                       </span>
                     </div>
                   </div>
-                  <div className="rounded-md bg-muted/50 p-2">
-                    <div className="text-[10px] text-muted-foreground">Reconcile Queue</div>
-                    <div className="font-mono font-semibold mt-0.5">
+                  <div className="rounded-md bg-muted/50 p-2 min-w-0">
+                    <div className="text-[10px] text-muted-foreground">Queue</div>
+                    <div className="font-mono font-semibold mt-0.5 truncate">
                       {pendingForController.length || ctrl.reconcileQueueDepth} pending
                     </div>
                   </div>
-                  <div className="rounded-md bg-muted/50 p-2">
+                  <div className="rounded-md bg-muted/50 p-2 min-w-0">
                     <div className="text-[10px] text-muted-foreground">Heartbeat</div>
-                    <div className="font-mono font-semibold mt-0.5">
+                    <div className="font-mono font-semibold mt-0.5 truncate">
                       {ctrl.lastHeartbeatSecAgo}s ago
                     </div>
                   </div>
                 </div>
 
-                <div className="rounded-md border bg-muted/25 p-2.5 space-y-1.5 font-mono text-[11px]">
-                  <div className="flex justify-between gap-2">
-                    <span className="text-muted-foreground">Secret Ref:</span>
-                    <span className="text-foreground truncate">{ctrl.credentialRef}</span>
+                <div className="rounded-md border bg-muted/25 p-2.5 space-y-1.5 font-mono text-[11px] min-w-0">
+                  <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-2 min-w-0">
+                    <span className="text-muted-foreground shrink-0">Secret Ref:</span>
+                    <span className="text-foreground break-all sm:truncate">{ctrl.credentialRef}</span>
                   </div>
-                  <div className="flex justify-between gap-2">
-                    <span className="text-muted-foreground">Narrow Scope:</span>
-                    <span className="text-foreground truncate">{ctrl.scopeLabel}</span>
+                  <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-2 min-w-0">
+                    <span className="text-muted-foreground shrink-0">Narrow Scope:</span>
+                    <span className="text-foreground break-words sm:truncate">{ctrl.scopeLabel}</span>
                   </div>
-                  <div className="flex justify-between gap-2">
-                    <span className="text-muted-foreground">Kinds:</span>
-                    <span className="text-foreground">{ctrl.resourceKinds.join(', ')}</span>
+                  <div className="flex justify-between gap-2 min-w-0">
+                    <span className="text-muted-foreground shrink-0">Kinds:</span>
+                    <span className="text-foreground truncate">{ctrl.resourceKinds.join(', ')}</span>
                   </div>
                 </div>
 
@@ -285,13 +285,13 @@ export function ControllersPage({ onToast }: { onToast: (msg: string) => void })
                       Pending Ensure() Observations ({pendingForController.length})
                     </div>
                     {pendingForController.map((r) => (
-                      <div key={r.id} className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-[11px] truncate">
+                      <div key={r.id} className="flex items-center justify-between flex-wrap gap-2">
+                        <span className="font-mono text-[11px] break-all">
                           {r.tenantName}/{r.name} (g{r.observedGeneration}→g{r.desiredGeneration})
                         </span>
                         <Button
                           size="sm"
-                          className="h-6 text-[10.5px] px-2"
+                          className="h-6 text-[10.5px] px-2 shrink-0"
                           onClick={() => {
                             const out = reconcileResourceObservation(r.id)
                             updateController(ctrl.id, {

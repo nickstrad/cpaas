@@ -136,7 +136,7 @@ export function CreateSaaSDialog({ onCreated, trigger }: CreateSaaSDialogProps) 
           </div>
 
           <div className="space-y-1.5">
-            <Label htmlFor="saas-endpoint">Application Plane (Data Plane) Endpoint</Label>
+            <Label htmlFor="saas-endpoint">External Customer Data-Plane URL (Reference Metadata Only)</Label>
             <Input
               id="saas-endpoint"
               placeholder="https://data.pulsedb.io"
@@ -145,7 +145,7 @@ export function CreateSaaSDialog({ onCreated, trigger }: CreateSaaSDialogProps) 
               onChange={(e) => setEndpoint(e.target.value)}
             />
             <p className="text-[11px] text-muted-foreground">
-              Customer workloads talk directly to this endpoint—isolated from Plane Atlas outages.
+              Stored purely as reference metadata—Plane Atlas never hosts or proxies your workload traffic.
             </p>
           </div>
 
